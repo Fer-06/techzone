@@ -1,0 +1,156 @@
+{% extends "tienda/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<section class="container py-5">
+
+    <div class="vision-banner text-center">
+
+        <span class="badge bg-info px-4 py-2 mb-4">
+            AI TECHNOLOGY
+        </span>
+
+        <h1 class="display-3 fw-bold">
+            TechZone Vision X
+        </h1>
+
+        <p class="fs-4 text-secondary mt-4">
+            La nueva generación de inteligencia artificial y tecnología futurista.
+        </p>
+
+    </div>
+
+    <div class="row align-items-center g-5 mt-5">
+
+        <!-- IMAGEN -->
+        <div class="col-lg-6 text-center">
+
+            <img src="{% static 'img/I.png' %}"
+                 class="img-fluid vision-img">
+
+        </div>
+
+        <!-- INFORMACION -->
+        <div class="col-lg-6">
+
+            <h2 class="fw-bold mb-4">
+                🚀 Innovación sin límites
+            </h2>
+
+            <p class="fs-5 text-secondary">
+                TechZone Vision X combina inteligencia artificial,
+                conectividad avanzada y rendimiento premium para
+                ofrecer una experiencia tecnológica única.
+            </p>
+
+            <div class="vision-box mt-4">
+
+                <h4 class="fw-bold mb-4">
+                    ✨ Características principales
+                </h4>
+
+                <ul class="list-group list-group-flush">
+
+                    <li class="list-group-item">
+                        🤖 Inteligencia Artificial integrada
+                    </li>
+
+                    <li class="list-group-item">
+                        ⚡ Rendimiento ultra rápido
+                    </li>
+
+                    <li class="list-group-item">
+                        🔋 Batería inteligente optimizada
+                    </li>
+
+                    <li class="list-group-item">
+                        🌐 Conectividad avanzada 
+                    </li>
+
+                    <li class="list-group-item">
+                        📸 Implementación de imágenes con AI
+                    </li>
+
+                    <li class="list-group-item">
+                        🖥️ Conexión a cualquier dispositivo electrónico
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <div class="d-flex gap-3 mt-5">
+
+                <a href="{% url 'welcome' %}"
+                   class="btn btn-outline-light px-5 py-3">
+
+                    Volver
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SECCION FUTURISTA -->
+<section class="container py-5">
+
+    <div class="future-box text-center">
+
+        <h1 class="fw-bold mb-4">
+            🌌 Tecnología del Futuro
+        </h1>
+
+        <p class="fs-5 text-secondary">
+            Diseñado para personas que buscan innovación,
+            velocidad y experiencias inteligentes.
+        </p>
+
+    </div>
+
+</section>
+
+<style>
+
+.vision-banner{
+    padding: 80px 20px;
+}
+
+.vision-img{
+    max-height: 500px;
+    filter: drop-shadow(0 0 30px rgba(0,195,255,0.4));
+    transition: 0.4s;
+}
+
+.vision-img:hover{
+    transform: scale(1.05);
+}
+
+.vision-box{
+    background: rgba(255,255,255,0.03);
+    border-radius: 25px;
+    padding: 30px;
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+.future-box{
+    background: linear-gradient(45deg,#0f172a,#1e293b);
+    padding: 70px;
+    border-radius: 30px;
+}
+
+.list-group-item{
+    background: transparent !important;
+    color: white !important;
+    border-color: rgba(255,255,255,0.08);
+    padding: 15px;
+}
+
+</style>
+
+{% endblock %}

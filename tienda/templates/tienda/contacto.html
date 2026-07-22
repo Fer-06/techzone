@@ -1,0 +1,102 @@
+{% extends "tienda/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row shadow-lg rounded overflow-hidden">
+        <!-- Columna izquierda con imagen -->
+        <div class="col-md-6 p-0 d-none d-md-block">
+            <img src="{% static 'img/registro.jpg' %}" alt="Imagen contacto" 
+                 class="img-fluid h-100 w-100" style="object-fit: cover;">
+        </div>
+
+        <!-- Columna derecha -->
+        <div class="col-md-6 bg-primary text-white d-flex align-items-center">
+            <div class="w-100 p-4">
+                <h3 class="text-center mb-4">Iniciar Sesión</h3>
+                <form id="loginForm">
+                    <!-- Correo -->
+                    <div class="mb-3">
+                        <label for="emailLogin" class="form-label">Correo electrónico</label>
+                        <input type="email" class="form-control" id="emailLogin" placeholder="ejemplo@correo.com">
+                    </div>
+
+                    <!-- Contraseña -->
+                    <div class="mb-3">
+                        <label for="passwordLogin" class="form-label">Contraseña</label>
+                        <input type="password" class="form-control" id="passwordLogin" placeholder="********">
+                    </div>
+
+                    <!-- Botón -->
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-light">Entrar</button>
+                    </div>
+
+                    <!-- Link registro -->
+                    <div class="text-center mt-3">
+                        <a href="#" id="showRegister" class="text-white text-decoration-underline">¿No tienes cuenta? Regístrate</a>
+                    </div>
+
+                    <!-- Opciones de registro ocultas -->
+                    <div id="registerOptions" class="mt-3 d-none">
+                        <!-- Ingresar correo -->
+                        <div class="mb-3">
+                            <label for="emailRegister" class="form-label">Correo electrónico</label>
+                            <input type="email" class="form-control" id="emailRegister" placeholder="ejemplo@correo.com">
+                        </div>
+
+                        <!-- Botón aceptar -->
+                        <div class="d-grid mb-3" id="acceptSection">
+                            <button type="button" class="btn btn-light" id="acceptRegister">Aceptar</button>
+                        </div>
+
+                        <!-- Sección contraseña oculta -->
+                        <div id="passwordSection" class="d-none">
+                            <div class="mb-3">
+                                <label for="passwordRegister" class="form-label">Contraseña</label>
+                                <input type="password" class="form-control" id="passwordRegister" placeholder="********">
+                            </div>
+                            <div class="d-grid mb-3">
+                                <button type="submit" class="btn btn-success">Registrarse</button>
+                            </div>
+                        </div>
+
+                        <!-- Opciones sociales -->
+                        <div class="d-grid gap-2 mt-3">
+                            <button class="btn btn-danger">Registrarse con Google</button>
+                            <button class="btn btn-primary">Registrarse con Facebook</button>
+                            <button class="btn btn-info text-white">Registrarse con Outlook</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const showRegister = document.getElementById('showRegister');
+    const registerOptions = document.getElementById('registerOptions');
+    const acceptRegister = document.getElementById('acceptRegister');
+    const emailRegister = document.getElementById('emailRegister');
+    const passwordSection = document.getElementById('passwordSection');
+    const acceptSection = document.getElementById('acceptSection');
+
+    // Mostrar opciones de registro
+    showRegister.addEventListener('click', (e) => {
+        e.preventDefault();
+        registerOptions.classList.remove('d-none');
+    });
+
+    // Al dar clic en aceptar, fijar correo y mostrar contraseña
+    acceptRegister.addEventListener('click', () => {
+        if (emailRegister.value.trim() !== "") {
+            emailRegister.setAttribute('readonly', true); // correo fijo
+            acceptSection.classList.add('d-none'); // ocultar botón aceptar
+            passwordSection.classList.remove('d-none'); // mostrar contraseña + botón registrarse
+        } else {
+            alert("Por favor ingresa un correo válido.");
+        }
+    });
+</script>
+{% endblock %}

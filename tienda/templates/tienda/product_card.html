@@ -1,0 +1,24 @@
+{% load static %}
+<div class="card tech-card border-0 h-100">
+    <div class="product-img-container">
+        <img src="{% static producto.imagen %}" class="card-img-top product-img">
+    </div>
+
+    <div class="card-body text-center">
+        <h5 class="fw-bold">{{ producto.nombre }}</h5>
+
+        <p class="card-text text-secondary">
+            {{ producto.descripcion }}
+        </p>
+
+        <ul class="list-group list-group-flush mb-3">
+            {% for item in producto.features %}
+            <li class="list-group-item">{{ item }}</li>
+            {% endfor %}
+        </ul>
+
+        <a href="{% url 'producto' producto.slug %}" class="btn btn-dark w-100">
+            Ver más
+        </a>
+    </div>
+</div>

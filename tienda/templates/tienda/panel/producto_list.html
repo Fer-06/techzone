@@ -1,0 +1,68 @@
+{% extends 'tienda/panel/base_panel.html' %}
+
+{% block title %}Productos{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-3">
+    <h2>Productos</h2>
+    <a href="{% url 'producto_create' %}" class="btn btn-primary">
+        <i class="bi bi-plus-lg me-2"></i> Nuevo Producto
+    </a>
+</div>
+
+<div class="card">
+    <div class="card-body p-2 p-md-4">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th class="d-none d-md-table-cell">Slug</th>
+                        <th>Categoría</th>
+                        <th>Precio</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for producto in productos %}
+                    <tr class="{% if not producto.activo %}table-secondary{% endif %}">
+                        <td>{{ producto.id }}</td>
+                        <td>{{ producto.nombre }}</td>
+                        <td class="d-none d-md-table-cell"><code>{{ producto.slug }}</code></td>
+                        <td>{{ producto.categoria.nombre }}</td>
+                        <td>{{ producto.precio }}</td>
+                        <td>
+                            {% if producto.activo %}
+                                <span class="badge bg-success">Activo</span>
+                            {% else %}
+                                <span class="badge bg-danger">Inactivo</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{% url 'producto_update' producto.id %}" class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            {% if request.user.is_superuser %}
+                                <a href="{% url 'producto_toggle_activo' producto.id %}" class="btn btn-sm {% if producto.activo %}btn-outline-warning{% else %}btn-outline-success{% endif %}">
+                                    {% if producto.activo %}
+                                        <i class="bi bi-eye-slash"></i>
+                                    {% else %}
+                                        <i class="bi bi-eye"></i>
+                                    {% endif %}
+                                </a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="text-center text-muted py-4">No hay productos registrados</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

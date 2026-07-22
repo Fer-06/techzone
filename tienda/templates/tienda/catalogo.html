@@ -1,0 +1,27 @@
+{% extends "tienda/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <h1 class="fw-bold mb-4">
+        Catálogo TechZone
+    </h1>
+
+    <div class="row g-4">
+
+        {% for producto in productos %}
+        <div class="col-lg-3 col-md-6">
+            {% include "tienda/product_card.html" %}
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <p class="text-secondary">No hay productos disponibles.</p>
+        </div>
+        {% endfor %}
+
+    </div>
+</div>
+
+{% endblock %}
