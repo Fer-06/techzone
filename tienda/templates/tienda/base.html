@@ -134,6 +134,115 @@
             color: white !important;
         }
 
+        /* HAMBURGUESA */
+
+        .navbar-toggler{
+            border: 1px solid rgba(255,255,255,0.25);
+            padding: 8px 12px;
+        }
+
+        .navbar-toggler:focus{
+            box-shadow: 0 0 0 0.2rem rgba(0,195,255,0.25);
+        }
+
+        .navbar-toggler-icon{
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255,255,255,0.85)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+        }
+
+        .navbar-collapse{
+            background: rgba(15,23,42,0.98);
+            border-radius: 12px;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s ease-in-out;
+        }
+
+        .navbar-collapse.collapsing{
+            transition: all 0.3s ease-in-out;
+        }
+
+        /* ESTILO MÓVIL PARA ENLACES PRINCIPALES */
+
+        @media (max-width: 991.98px){
+            .navbar-nav .nav-link{
+                border-radius: 8px;
+                padding: 10px 16px;
+                margin: 2px 0;
+                transition: 0.3s;
+            }
+            .navbar-nav .nav-link:hover{
+                background: rgba(255,255,255,0.08);
+            }
+            .navbar-nav .nav-link.active{
+                background: rgba(0,195,255,0.15);
+                color: #00c3ff !important;
+            }
+            .navbar-nav .nav-link i{
+                width: 20px;
+                text-align: center;
+            }
+            .nav-divider{
+                height: 1px;
+                background: rgba(255,255,255,0.08);
+                margin: 4px 16px;
+            }
+            .navbar-nav .nav-item:has(.nav-link[href*="logout"]),
+            .navbar-nav .nav-item:has(.nav-link[href*="login"]){
+                margin-top: 0;
+            }
+            .navbar-nav .nav-item:has(.nav-link[href*="logout"]) .nav-link,
+            .navbar-nav .nav-item:has(.nav-link[href*="login"]) .nav-link{
+                color: rgba(255,255,255,0.55) !important;
+                font-size: 0.88rem;
+            }
+            .navbar-nav .nav-item:has(.nav-link[href*="logout"]) .nav-link:hover,
+            .navbar-nav .nav-item:has(.nav-link[href*="login"]) .nav-link:hover{
+                color: #00c3ff !important;
+            }
+        }
+
+        @media (min-width: 992px){
+            .navbar-collapse{
+                background: transparent;
+                border: none;
+                padding: 0;
+                margin-top: 0;
+                border-radius: 0;
+            }
+            .nav-item:has(.nav-divider){
+                display: none;
+            }
+        }
+
+        .mobile-categories{
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-top: 8px;
+            margin-top: 4px;
+        }
+
+        .mobile-categories .nav-link{
+            border-radius: 8px;
+            padding: 6px 16px;
+            margin: 1px 0;
+            transition: 0.3s;
+        }
+
+        .mobile-categories .nav-link:hover{
+            background: rgba(255,255,255,0.08);
+        }
+
+        .mobile-categories .nav-link.active{
+            background: rgba(0,195,255,0.15);
+            color: #00c3ff !important;
+        }
+
+        .mobile-categories .nav-link i{
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
         /* CONTENIDO */
 
         main{
@@ -194,8 +303,8 @@
             <i class="bi bi-cpu-fill"></i> TechZone
         </a>
 
-        <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse"
-            data-bs-target="#navbarScroll">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navbarScroll" aria-label="Menú">
             <span class="navbar-toggler-icon"></span>
         </button>
 
@@ -204,37 +313,46 @@
             <ul class="navbar-nav mx-auto">
 
                 <li class="nav-item">
-                    <a class="nav-link active" href="{% url 'welcome' %}">Inicio</a>
+                    <a class="nav-link active" href="{% url 'welcome' %}"><i class="bi bi-house-door me-2"></i>Inicio</a>
                 </li>
 
                 <li class="nav-item">
                     <a class="nav-link" href="{% url 'ofertas' %}">
-                        Ofertas
+                        <i class="bi bi-tag me-2"></i>Ofertas
                     </a>
                 </li>
 
                 <li class="nav-item">
                     <a class="nav-link" href="{% url 'novedades' %}">
-                        Novedades
+                        <i class="bi bi-star me-2"></i>Novedades
                     </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="{% url 'contacto' %}">Contacto</a>
+                    <a class="nav-link" href="{% url 'contacto' %}"><i class="bi bi-envelope me-2"></i>Contacto</a>
                 </li>
 
-                <li class="nav-item">
-                    {% if request.user.is_authenticated %}
-                        {% if request.user|can_access_panel %}
-                            <a class="nav-link" href="{% url 'panel_dashboard' %}">
-                                <i class="bi bi-gear"></i> Panel
-                            </a>
-                        {% endif %}
-                        <a class="nav-link" href="{% url 'logout' %}">Cerrar sesión</a>
-                    {% else %}
-                        <a class="nav-link" href="{% url 'login' %}">Ingresar</a>
-                    {% endif %}
+                <!-- separador solo en móvil -->
+                <li class="nav-item d-lg-none" aria-hidden="true">
+                    <div class="nav-divider"></div>
                 </li>
+
+                {% if request.user.is_authenticated %}
+                    {% if request.user|can_access_panel %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'panel_dashboard' %}">
+                                <i class="bi bi-gear me-2"></i>Panel
+                            </a>
+                        </li>
+                    {% endif %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'logout' %}"><i class="bi bi-box-arrow-right me-2"></i>Cerrar sesión</a>
+                    </li>
+                {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'login' %}"><i class="bi bi-person me-2"></i>Ingresar</a>
+                    </li>
+                {% endif %}
 
             </ul>
 
@@ -278,20 +396,50 @@
 </style>
 </form>
 
+            <!-- CATEGORÍAS EN MÓVIL -->
+            <div class="mobile-categories d-lg-none">
+                <div class="text-uppercase small fw-semibold mb-1" style="color:rgba(255,255,255,0.4); letter-spacing:1px;">
+                    <i class="bi bi-grid"></i> Categorías
+                </div>
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="{% url 'catalogo' %}"><i class="bi bi-laptop"></i> Electrónica</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'laptop' %}"><i class="bi bi-laptop"></i> Laptops</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'telefono' %}"><i class="bi bi-phone"></i> Teléfonos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'consola' %}"><i class="bi bi-controller"></i> Consolas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'componente' %}"><i class="bi bi-cpu"></i> Componentes</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'gadget' %}"><i class="bi bi-watch"></i> Gadgets</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'accesorio' %}"><i class="bi bi-house"></i> Hogar</a>
+                    </li>
+                </ul>
+            </div>
+
         </div>
     </div>
 </nav>
 
+{% if messages %}
 <div class="container mt-5 pt-4">
-    {% if messages %}
-        {% for message in messages %}
-            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
-                {{ message }}
-                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-            </div>
-        {% endfor %}
-    {% endif %}
+    {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    {% endfor %}
 </div>
+{% endif %}
 
 {{ productos_data|json_script:"productos-data" }}
 
@@ -368,8 +516,26 @@ searchForm.addEventListener('submit', (e) => {
 });
 
 </script>
+
+<script>
+// Cerrar menú hamburguesa al hacer clic en un enlace (móvil)
+document.addEventListener('DOMContentLoaded', function(){
+    const nav = document.getElementById('navbarScroll');
+    const toggler = document.querySelector('.navbar-toggler');
+    if (nav && toggler) {
+        nav.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(){
+                if (window.innerWidth < 992) {
+                    const bsCollapse = bootstrap.Collapse.getInstance(nav);
+                    if (bsCollapse) bsCollapse.hide();
+                }
+            });
+        });
+    }
+});
+</script>
 <!-- CATEGORIAS -->
-<div class="categories sticky-top">
+<div class="categories sticky-top d-none d-lg-block">
     <div class="container">
 
         <ul class="nav justify-content-center flex-wrap">

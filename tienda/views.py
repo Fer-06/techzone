@@ -2,6 +2,7 @@ from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render, get_object_or_404
 from django.contrib import messages
+from django.core.paginator import Paginator
 
 from .models import PerfilUsuario, Producto, Categoria
 from .decorators import empleado_required
@@ -85,15 +86,23 @@ def consola(request):
 
 @login_required
 def componente(request):
-    return render(request, "tienda/componente.html")
+    categoria = Categoria.objects.filter(nombre__iexact="Componente", activo=True).first()
+    productos = Producto.objects.filter(categoria=categoria, activo=True) if categoria else []
+    return render(request, "tienda/componente.html", {"productos": productos})
 
 @login_required
 def gadget(request):
-    return render(request, "tienda/gadget.html")
+    categoria = Categoria.objects.filter(nombre__iexact="Gadget", activo=True).first()
+    productos = Producto.objects.filter(categoria=categoria, activo=True) if categoria else []
+    return render(request, "tienda/gadget.html", {"productos": productos})
 
 @login_required
 def accesorio(request):
-    return render(request, "tienda/accesorio.html")
+    categoria = Categoria.objects.filter(nombre__iexact="Hogar", activo=True).first()
+    if not categoria:
+        categoria = Categoria.objects.filter(nombre__iexact="Accesorio", activo=True).first()
+    productos = Producto.objects.filter(categoria=categoria, activo=True) if categoria else []
+    return render(request, "tienda/accesorio.html", {"productos": productos})
 
 @login_required
 def contacto(request):
@@ -128,8 +137,18 @@ def panel_empleado_dashboard(request):
 # ==================== PRODUCTOS ====================
 @empleado_required
 def producto_list(request):
-    productos = Producto.objects.select_related('categoria').all()
-    return render(request, 'tienda/panel/producto_list.html', {'productos': productos})
+    productos_list = Producto.objects.select_related('categoria').all()
+    per_page = request.GET.get('per_page', 10)
+    try:
+        per_page = int(per_page)
+        if per_page not in [5, 10, 20]:
+            per_page = 10
+    except (ValueError, TypeError):
+        per_page = 10
+    paginator = Paginator(productos_list, per_page)
+    page_number = request.GET.get('page', 1)
+    productos = paginator.get_page(page_number)
+    return render(request, 'tienda/panel/producto_list.html', {'productos': productos, 'per_page': per_page})
 
 
 @empleado_required
@@ -196,8 +215,18 @@ def producto_toggle_activo(request, pk):
 # ==================== CATEGORÍAS ====================
 @empleado_required
 def categoria_list(request):
-    categorias = Categoria.objects.prefetch_related('productos').all()
-    return render(request, 'tienda/panel/categoria_list.html', {'categorias': categorias})
+    categorias_list = Categoria.objects.prefetch_related('productos').all()
+    per_page = request.GET.get('per_page', 10)
+    try:
+        per_page = int(per_page)
+        if per_page not in [5, 10, 20]:
+            per_page = 10
+    except (ValueError, TypeError):
+        per_page = 10
+    paginator = Paginator(categorias_list, per_page)
+    page_number = request.GET.get('page', 1)
+    categorias = paginator.get_page(page_number)
+    return render(request, 'tienda/panel/categoria_list.html', {'categorias': categorias, 'per_page': per_page})
 
 
 @empleado_required
